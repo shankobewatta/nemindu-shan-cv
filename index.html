@@ -419,6 +419,9 @@ img,svg,video,iframe{max-width:100%}
  .project-tags span{font-size:.72rem}
 }
 
+
+/* Keep every section readable immediately; motion is decorative only. */
+.reveal-item,.motion-ready .reveal-item{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important}
 </style>
 </head>
 <body>
@@ -549,9 +552,11 @@ img,svg,video,iframe{max-width:100%}
     <div class="grp">
       <h3>Professional Development</h3>
       <ol class="edu">
+        <li><strong>Oracle Fusion Claw: An Introduction</strong><span>Oracle University</span><span>November 23, 2026</span><span>An introduction to Oracle Fusion Claw and its capabilities.</span></li>
+        <li><strong>Oracle Playbook for Financial Excellence</strong><span>Oracle University</span><span>November 26, 2026</span><span>Learning focused on financial excellence and Oracle business practices.</span></li>
         <li><strong>Diploma in Cyber Security</strong><span>Alison</span><span>November 2026</span><span>Professional learning in cybersecurity and digital security.</span></li>
         <li><strong>Azure Cloud Computing</strong><span>Microsoft</span><span>Cloud computing fundamentals and Azure technologies.</span></li>
-        <li><strong>AI Agents</strong><span>Microsoft</span><span>Learning focused on AI agents and emerging AI technologies.</span></li>
+        <li><strong>Microsoft AI Agents</strong><span>Microsoft</span><span>Learning focused on AI agents and emerging AI technologies.</span></li>
         <li><strong>Canva Design Course</strong><span>Udemy</span><span>Creative design skills using Canva.</span></li>
         <li><strong>Leadership Development</strong><span>Oxford</span><span>Leadership development and professional growth.</span></li>
       </ol>
@@ -706,48 +711,9 @@ document.querySelectorAll(".project-card").forEach(function(card){
 });
 
 GROUPS.forEach(function(g){var d=document.createElement("div");d.className="grp";var h=document.createElement("h3");h.textContent=g[0];var u=document.createElement("ul");u.className="chips";g[1].forEach(function(s){var li=document.createElement("li");li.textContent=s;u.appendChild(li)});d.appendChild(h);d.appendChild(u);chips.appendChild(d)});
-var el=document.getElementById("typed"),i=0,j=0,del=false;
-var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(still){el.textContent=TYPED.slice(0,3).join(", ")}
-else{window.startSkills=function tick(){
-  var w=TYPED[i];
-  el.textContent=w.slice(0,j);
-  if(!del&&j<w.length){j++;setTimeout(tick,85)}
-  else if(!del){del=true;setTimeout(tick,1300)}
-  else if(j>0){j--;setTimeout(tick,40)}
-  else{del=false;i=(i+1)%TYPED.length;setTimeout(tick,300)}
-};}
-if(!still){(function(){
-var busy=true;
-function nodesIn(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;
-while(n=w.nextNode()){if(n.nodeValue.trim()&&!n.parentNode.closest('script,style,#typed,.caret'))a.push(n)}return a}
-function prep(root){return nodesIn(root).map(function(n){
-var full=n.nodeValue,t=document.createTextNode(''),r=document.createElement('span'),p=n.parentNode;
-r.style.visibility='hidden';r.textContent=full;p.replaceChild(r,n);p.insertBefore(t,r);
-var c=p.closest('h1')?14:p.closest('.headline')?90:260;
-return{t:t,r:r,p:p,full:full,cps:c}})}
-function run(items,done){
-var caret=document.createElement('span');caret.className='tc';caret.setAttribute('aria-hidden','true');
-var k=0,t0=null,c=-1;
-function step(ts){
-if(k>=items.length){if(caret.parentNode)caret.parentNode.removeChild(caret);done();return}
-var it=items[k];
-if(t0===null){t0=ts;c=-1}
-var n=Math.min(it.full.length,Math.floor((ts-t0)/1000*it.cps));
-if(n!==c){c=n;it.t.nodeValue=it.full.slice(0,n);it.r.textContent=it.full.slice(n);it.p.insertBefore(caret,it.r)}
-if(n>=it.full.length){it.p.insertBefore(document.createTextNode(it.full),it.t);it.p.removeChild(it.t);it.p.removeChild(it.r);k++;t0=null}
-requestAnimationFrame(step)}
-requestAnimationFrame(step)}
-var heroItems=prep(document.querySelector('.hero'));
-var secs=Array.prototype.map.call(document.querySelectorAll('section,footer'),function(el){return{el:el,items:prep(el),seen:false,started:false}});
-function pump(){if(busy)return;for(var x=0;x<secs.length;x++){var s=secs[x];if(s.seen&&!s.started){s.started=true;busy=true;run(s.items,function(){busy=false;pump()});return}}}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){secs.forEach(function(s){if(s.el===e.target){s.seen=true;io.unobserve(e.target)}});pump()}})},{rootMargin:'0px 0px -8% 0px'});secs.forEach(function(s){io.observe(s.el)})}else{secs.forEach(function(s){s.seen=true})}
-run(heroItems,function(){busy=false;if(window.startSkills)window.startSkills();pump()})
-})()}
+var el=document.getElementById("typed");
+if(el)el.textContent=TYPED.join(" · ");
 
-
-
- 
 // Cinematic scroll reveals and heading mask transitions
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
