@@ -296,8 +296,7 @@ img,svg,video,iframe{max-width:100%}
  .hero-bottom-mark{grid-column:1;grid-row:3;position:relative;left:auto;right:auto;bottom:auto;margin:.25rem 0 .5rem;font-size:clamp(.45rem,1.8vw,.56rem);gap:.4rem}
  section{grid-template-columns:minmax(0,1fr);gap:.85rem;padding:2.5rem 0}
  .project-grid{grid-template-columns:minmax(0,1fr)}
-}@media (max-width:420px){
- .wrap{padding-left:1rem;padding-right:1rem}
+}@media (max-width:420px){ .wrap{padding-left:1rem;padding-right:1rem}
  nav a{font-size:.68rem;letter-spacing:-.02em}
  .hero{padding-top:2rem}
  .hero-layout{gap:.35rem}
@@ -442,7 +441,7 @@ img,svg,video,iframe{max-width:100%}
         <p class="hero-eyebrow"><span class="eyebrow-dot"></span> CREATIVE TECHNOLOGIST <span class="eyebrow-line"></span> SRI LANKA</p>
         <h1><span class="hello-line">Hello, I’m</span><span class="name-line">NEMINDU<br>SHAN<span class="name-period">.</span></span></h1>
         <p class="headline" id="headline">Building ideas through technology, creativity and continuous learning.</p>
-        <p class="type" aria-live="off">INTERESTED IN <b id="typed"></b><span class="caret" aria-hidden="true"></span></p>
+        <p class="type">INTERESTED IN <b>HTML · Python · Cybersecurity · Graphic Design · Problem-solving · GitHub · Git</b></p>
         <p class="hero-location">BASED IN SRI LANKA <span>•</span> OPEN TO LEARNING &amp; COLLABORATION</p>
         <div class="hero-actions">
           <a class="hero-button hero-button-primary magnetic" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
@@ -467,8 +466,7 @@ img,svg,video,iframe{max-width:100%}
 
   <section id="skills">
     <h2>Skills</h2>    <div>
-      <div id="chips"></div>
-    </div>
+      <div id="chips"></div>    </div>
   </section>
 
   <section id="projects">
@@ -710,8 +708,6 @@ document.querySelectorAll(".project-card").forEach(function(card){
 });
 
 GROUPS.forEach(function(g){var d=document.createElement("div");d.className="grp";var h=document.createElement("h3");h.textContent=g[0];var u=document.createElement("ul");u.className="chips";g[1].forEach(function(s){var li=document.createElement("li");li.textContent=s;u.appendChild(li)});d.appendChild(h);d.appendChild(u);chips.appendChild(d)});
-var el=document.getElementById("typed");
-if(el)el.textContent=TYPED.join(" · ");
 
 // Cinematic scroll reveals and heading mask transitions
 (function(){
@@ -756,9 +752,9 @@ if(el)el.textContent=TYPED.join(" · ");
     });
   },{threshold:.35});
   headings.forEach(function(h){headingObserver.observe(h)});
-  // The hero's warm red light subtly follows the pointer on desktop.  var hero=document.querySelector('.hero-layout');
-  if(hero&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var frame=0,px=72,py=52;
+  // The hero's warm red light subtly follows the pointer on desktop.
+  var hero=document.querySelector('.hero-layout');
+  if(hero&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){    var frame=0,px=72,py=52;
     hero.addEventListener('pointermove',function(e){
       var r=hero.getBoundingClientRect();
       px=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));
