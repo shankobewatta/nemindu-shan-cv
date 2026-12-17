@@ -149,6 +149,16 @@ nav a{color:#aaa6a1}
 .hero-copy .type{margin:1.15rem 0 0;font-size:.76rem;letter-spacing:.12em;color:#8e8984}
 .hero-copy .type b{color:#ff5a43}
 
+.hero-copy .type{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem;letter-spacing:.08em}
+.hero-copy .type b{display:inline-block;min-width:9ch;letter-spacing:.02em}
+.skill-caret{display:inline-block;width:2px;height:.9em;background:#ff5a43;vertical-align:-.08em;animation:skillBlink .8s steps(1) infinite}
+@keyframes skillBlink{50%{opacity:0}}
+#typed-skill{display:inline-block;animation:skillFade .35s ease}
+@keyframes skillFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hero-copy .type{gap:.28rem}}
+@media(prefers-reduced-motion:reduce){.skill-caret{animation:none}#typed-skill{animation:none}}
+
+
 .hero-interests{margin:1.35rem 0 0;max-width:440px}
 .interests-label{display:block;margin-bottom:.65rem;color:#aaa19a;font-size:.62rem;font-weight:800;letter-spacing:.2em}
 .hero-skill-list{display:flex;flex-wrap:wrap;gap:.48rem;list-style:none;margin:0;padding:0}
@@ -449,12 +459,7 @@ img,svg,video,iframe{max-width:100%}
         <p class="hero-eyebrow"><span class="eyebrow-dot"></span> CREATIVE TECHNOLOGIST <span class="eyebrow-line"></span> SRI LANKA</p>
         <h1><span class="hello-line">Hello, I’m</span><span class="name-line">NEMINDU<br>SHAN<span class="name-period">.</span></span></h1>
         <p class="headline" id="headline">Building ideas through technology, creativity and continuous learning.</p>
-         <div class="hero-interests" aria-label="Skills and interests">
-           <span class="interests-label">SKILLS &amp; INTERESTS</span>
-           <ul class="hero-skill-list">
-             <li>HTML</li><li>Python</li><li>Cybersecurity</li><li>Graphic Design</li><li>Problem-solving</li><li>GitHub</li><li>Git</li>
-           </ul>
-         </div>
+         <p class="type">I AM INTERESTED IN <b><span id="typed-skill" aria-live="off">GitHub</span></b><span class="skill-caret" aria-hidden="true"></span></p>
         <p class="hero-location">BASED IN SRI LANKA <span>•</span> OPEN TO LEARNING &amp; COLLABORATION</p>
         <div class="hero-actions">
           <a class="hero-button hero-button-primary magnetic" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
@@ -599,7 +604,21 @@ img,svg,video,iframe{max-width:100%}
 </div>
 
 <script>
-var TYPED=["HTML","Python","Cybersecurity","Graphic design","Problem-solving","GitHub","Git"];
+var TYPED=["GitHub","HTML","Python","Cybersecurity","Graphic Design","Problem-solving","Git"];
+(function(){
+ var el=document.getElementById("typed-skill");
+ if(!el)return;
+ var index=0;
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){el.textContent=TYPED[0];return;}
+ window.setInterval(function(){
+   el.style.animation="none";
+   void el.offsetWidth;
+   index=(index+1)%TYPED.length;
+   el.textContent=TYPED[index];
+   el.style.animation="";
+ },1800);
+})();
 var GROUPS=[["Coding and tools",["HTML","Python","Git","GitHub"]],["AI and technology",["Generative AI and agents","AI & Emerging Technologies"]],["Cybersecurity and networking",["Microsoft Certified Cybersecurity Fundamentals","Azure Fundamentals","Diploma in Computer Networking (Alison)"]],["Creative",["Graphic design","Creativity"]],["Business and analytical",["Accounting Fundamentals","Business Studies","Problem-solving","Analytical thinking"]]];
 var chips=document.getElementById("chips");
 var sectionNav=document.getElementById("section-nav");
