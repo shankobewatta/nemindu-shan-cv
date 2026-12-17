@@ -148,6 +148,14 @@ nav a{color:#aaa6a1}
 .hero-copy .headline{max-width:370px;margin:1.4rem 0 0;font-size:clamp(1rem,1.45vw,1.18rem);line-height:1.5;color:#c3bfba;font-weight:400}
 .hero-copy .type{margin:1.15rem 0 0;font-size:.76rem;letter-spacing:.12em;color:#8e8984}
 .hero-copy .type b{color:#ff5a43}
+
+.hero-interests{margin:1.35rem 0 0;max-width:440px}
+.interests-label{display:block;margin-bottom:.65rem;color:#aaa19a;font-size:.62rem;font-weight:800;letter-spacing:.2em}
+.hero-skill-list{display:flex;flex-wrap:wrap;gap:.48rem;list-style:none;margin:0;padding:0}
+.hero-skill-list li{padding:.38rem .72rem;border:1px solid rgba(240,68,46,.38);border-radius:5px;background:linear-gradient(135deg,rgba(240,68,46,.12),rgba(255,255,255,.025));color:#eee7e1;font-size:.76rem;font-weight:600;letter-spacing:.015em;line-height:1.35;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.hero-skill-list li:hover{background:rgba(240,68,46,.22);border-color:#f0442e;transform:translateY(-2px)}
+@media(max-width:700px){.hero-interests{margin-top:1rem;max-width:360px}.interests-label{font-size:.57rem;margin-bottom:.55rem}.hero-skill-list{gap:.4rem}.hero-skill-list li{font-size:.69rem;padding:.34rem .58rem}}
+
 .hero-location{margin:2rem 0 0;color:#8e8984;font-size:.64rem;font-weight:700;letter-spacing:.14em}
 .hero-location span{padding:0 .45rem;color:#f0442e}
 .hero-portrait{grid-column:2;grid-row:1;align-self:end;justify-self:center;width:125%;max-width:690px;margin:0 0 -2rem -5rem;transform:none;z-index:2;overflow:visible}
@@ -441,7 +449,12 @@ img,svg,video,iframe{max-width:100%}
         <p class="hero-eyebrow"><span class="eyebrow-dot"></span> CREATIVE TECHNOLOGIST <span class="eyebrow-line"></span> SRI LANKA</p>
         <h1><span class="hello-line">Hello, I’m</span><span class="name-line">NEMINDU<br>SHAN<span class="name-period">.</span></span></h1>
         <p class="headline" id="headline">Building ideas through technology, creativity and continuous learning.</p>
-        <p class="type">INTERESTED IN <b>HTML · Python · Cybersecurity · Graphic Design · Problem-solving · GitHub · Git</b></p>
+         <div class="hero-interests" aria-label="Skills and interests">
+           <span class="interests-label">SKILLS &amp; INTERESTS</span>
+           <ul class="hero-skill-list">
+             <li>HTML</li><li>Python</li><li>Cybersecurity</li><li>Graphic Design</li><li>Problem-solving</li><li>GitHub</li><li>Git</li>
+           </ul>
+         </div>
         <p class="hero-location">BASED IN SRI LANKA <span>•</span> OPEN TO LEARNING &amp; COLLABORATION</p>
         <div class="hero-actions">
           <a class="hero-button hero-button-primary magnetic" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
