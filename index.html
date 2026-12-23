@@ -294,9 +294,9 @@ img,svg,video,iframe{max-width:100%}
 }
 @media (max-width:760px){
  .wrap{padding-left:clamp(1rem,5vw,1.5rem);padding-right:clamp(1rem,5vw,1.5rem)}
- nav{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:.12rem;padding:.28rem;margin:1rem 0}
- nav a{min-width:0;min-height:42px;padding:.45rem .15rem;font-size:clamp(.68rem,2.5vw,.88rem)}
- .nav-label{max-width:100%}
+ nav{display:grid;width:100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:.08rem;padding:.25rem;margin:1rem 0;white-space:nowrap}
+ nav a{min-width:0;min-height:42px;padding:.45rem .05rem;font-size:clamp(.58rem,2.05vw,.78rem)}
+ .nav-label{width:100%;max-width:100%;text-align:center}
  .hero{min-height:0;padding:2.4rem 0 1.5rem}
  .hero-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;min-height:0;gap:.5rem}
  .hero-copy{grid-column:1;grid-row:1;max-width:100%;padding:0;z-index:4}
@@ -436,8 +436,7 @@ img,svg,video,iframe{max-width:100%}
 }
 
 
-/* Keep every section readable immediately; motion is decorative only. */
-.reveal-item,.motion-ready .reveal-item{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important}
+/* Scroll reveal animations remain enabled on mobile and desktop. */
 
 /* Final viewport polish: use the available screen width and keep the full word visible. */
 .hero-backdrop-word{left:0;width:100%;text-align:center;font-size:clamp(4.5rem,13vw,13rem);letter-spacing:-.09em;overflow:visible}
@@ -451,7 +450,7 @@ img,svg,video,iframe{max-width:100%}
     <a href="#about" aria-current="location"><span class="nav-label"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="#skills"><span class="nav-label"><span>Skills</span><span aria-hidden="true">Skills</span></span></a>
     <a href="#projects"><span class="nav-label"><span>Projects</span><span aria-hidden="true">Projects</span></span></a>
-    <a href="#certifications"><span class="nav-label"><span>Certificates</span><span aria-hidden="true">Certificates</span></span></a>
+    <a href="#certifications"><span class="nav-label"><span>Certs</span><span aria-hidden="true">Certs</span></span></a>
     <a href="#education"><span class="nav-label"><span>Education</span><span aria-hidden="true">Education</span></span></a>
     <a href="#contact"><span class="nav-label"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
     <span class="nav-dot" aria-hidden="true"></span>
