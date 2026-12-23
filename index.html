@@ -16,7 +16,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:0 clamp(1.25rem,4vw,4.5rem)}
 nav{position:relative;display:inline-flex;align-items:center;gap:.25rem;flex-wrap:wrap;margin:1.25rem 0;padding:.35rem;background:var(--chip);border:1px solid var(--line);border-radius:999px;font-weight:600;box-shadow:0 8px 24px rgba(20,27,52,.06)}
 nav a{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.55rem 1rem;border-radius:999px;text-decoration:none;color:var(--muted);transition:color .3s ease}
 nav a::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
@@ -260,7 +260,7 @@ body.cursor-ready .cursor-aura,body.cursor-ready .cursor-core{opacity:1}
 /* Responsive pass: phones, tablets, laptops and wide screens */
 html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{width:100%;min-width:320px;overflow-x:clip}
-.wrap{width:100%;max-width:1120px;padding-left:clamp(1rem,4vw,3rem);padding-right:clamp(1rem,4vw,3rem)}
+.wrap{width:100%;max-width:none;padding-left:clamp(1rem,4vw,4.5rem);padding-right:clamp(1rem,4vw,4.5rem)}
 nav{max-width:100%;flex-wrap:wrap}
 section,section>div,section>ol,section>ul{min-width:0}
 .about p{font-size:clamp(1rem,2.1vw,1.2rem)}
@@ -438,6 +438,11 @@ img,svg,video,iframe{max-width:100%}
 
 /* Keep every section readable immediately; motion is decorative only. */
 .reveal-item,.motion-ready .reveal-item{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important}
+
+/* Final viewport polish: use the available screen width and keep the full word visible. */
+.hero-backdrop-word{left:0;width:100%;text-align:center;font-size:clamp(4.5rem,13vw,13rem);letter-spacing:-.09em;overflow:visible}
+@media(max-width:760px){.hero-backdrop-word{left:0;width:100%;font-size:clamp(3.25rem,14vw,6.5rem);letter-spacing:-.09em}}
+@media(max-width:420px){.hero-backdrop-word{font-size:clamp(2.8rem,13.5vw,3.8rem);letter-spacing:-.09em}}
 </style>
 </head>
 <body>
