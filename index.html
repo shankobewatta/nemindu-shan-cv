@@ -461,17 +461,15 @@ img,svg,video,iframe{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){#section-nav a{scroll-behavior:auto}}
 
-/* Compact terminal-style GitHub achievement badges inside Skills */
-.github-achievements{margin-top:2rem;padding:1rem 1.1rem;border:1px solid #303036;border-radius:8px;background:linear-gradient(135deg,#101114,#0b0c0f);max-width:590px}
-.github-terminal-label{margin-bottom:.85rem;color:#d8d3cd;font:600 .75rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.025em}
-.terminal-prompt{color:#f0442e}.terminal-muted{color:#77736f;font-weight:400}
-.github-badges{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
-.github-badge{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .65rem;border:1px solid #292a2e;border-radius:6px;background:rgba(255,255,255,.025);color:#e8e4df;text-decoration:none;font:600 .78rem ui-monospace,SFMono-Regular,Menlo,monospace;transition:border-color .2s ease,background .2s ease,transform .2s ease}
-.github-badge img{display:block;width:42px;height:42px;object-fit:contain;image-rendering:auto}
-.github-badge:hover{border-color:rgba(240,68,46,.7);background:rgba(240,68,46,.07);transform:translateY(-2px)}
-.github-achievements-link{display:inline-flex;gap:.4rem;align-items:center;margin-top:.8rem;color:#9d9892;font:500 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none}
-.github-achievements-link:hover{color:#ff715d}
-@media(max-width:480px){.github-achievements{padding:.85rem}.github-badges{gap:.55rem}.github-badge{padding:.4rem .5rem}.github-badge img{width:36px;height:36px}}
+/* Minimal GitHub achievements subsection inside Skills */
+.github-achievements{margin-top:2rem;padding-top:1.35rem;border-top:1px solid rgba(255,255,255,.12);max-width:590px}
+.github-achievements-title{margin:0 0 1rem;color:#eeeae5;font-size:.9rem;font-weight:650;letter-spacing:.12em}
+.github-badges{display:flex;align-items:flex-start;gap:1.35rem;flex-wrap:wrap}
+.github-badge{display:flex;flex-direction:column;align-items:center;gap:.55rem;min-width:76px;color:#e8e4df;text-decoration:none;font:600 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.035em;transition:transform .2s ease,color .2s ease}
+.github-badge img{display:block;width:76px;height:76px;object-fit:contain;border-radius:50%;image-rendering:auto}
+.github-badge:hover{color:#ff806d;transform:translateY(-3px)}
+.github-badge:focus-visible{outline:2px solid #f0442e;outline-offset:5px;border-radius:8px}
+@media(max-width:480px){.github-badges{gap:1rem}.github-badge{min-width:68px;font-size:.66rem}.github-badge img{width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.github-badge{transition:none}}
 </style>
 </head>
@@ -521,18 +519,21 @@ img,svg,video,iframe{max-width:100%}
     <h2>Skills</h2>    <div>
       <div id="chips"></div>
       <div class="github-achievements">
-        <div class="github-terminal-label"><span class="terminal-prompt">~/</span> github <span class="terminal-muted">— achievements</span></div>
+        <h3 class="github-achievements-title">GITHUB ACHIEVEMENTS</h3>
         <div class="github-badges">
           <a class="github-badge" href="https://github.com/shankobewatta?tab=achievements" target="_blank" rel="noopener noreferrer" aria-label="View YOLO achievement on GitHub">
-            <img src="https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png" alt="GitHub YOLO achievement badge" loading="lazy">
+            <img src="https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png" alt="YOLO GitHub achievement badge" loading="lazy">
             <span>YOLO</span>
           </a>
           <a class="github-badge" href="https://github.com/shankobewatta?tab=achievements" target="_blank" rel="noopener noreferrer" aria-label="View Quickdraw achievement on GitHub">
-            <img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" alt="GitHub Quickdraw achievement badge" loading="lazy">
-            <span>Quickdraw</span>
+            <img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" alt="Quickdraw GitHub achievement badge" loading="lazy">
+            <span>QUICKDRAW</span>
+          </a>
+          <a class="github-badge" href="https://github.com/shankobewatta?tab=achievements" target="_blank" rel="noopener noreferrer" aria-label="View Pull Shark achievement on GitHub">
+            <img src="https://github.githubassets.com/images/modules/profile/achievements/pull-shark-default.png" alt="Pull Shark GitHub achievement badge" loading="lazy">
+            <span>PULL SHARK</span>
           </a>
         </div>
-        <a class="github-achievements-link" href="https://github.com/shankobewatta?tab=achievements" target="_blank" rel="noopener noreferrer">View all on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
