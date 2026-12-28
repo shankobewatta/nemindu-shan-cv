@@ -461,6 +461,22 @@ img,svg,video,iframe{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){#section-nav a{scroll-behavior:auto}}
 
+/* Minimal GitHub achievements */
+.achievements-section{align-items:start}
+.achievement-content{max-width:680px}
+.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.achievement-item{display:flex;align-items:center;gap:.85rem;min-width:0;padding:1rem 1.05rem;border:1px solid #303036;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:border-color .2s ease,transform .2s ease}
+.achievement-item:hover{border-color:rgba(240,68,46,.65);transform:translateY(-2px)}
+.achievement-mark{display:grid;place-items:center;flex:0 0 2.35rem;width:2.35rem;height:2.35rem;border:1px solid rgba(240,68,46,.35);border-radius:8px;color:#ff725d;font-size:1.1rem}
+.achievement-item div{display:grid;gap:.05rem;min-width:0}
+.achievement-item strong{font-size:.95rem;letter-spacing:.01em}
+.achievement-item div span{color:#918b85;font-size:.73rem}
+.achievement-check{margin-left:auto;color:#ff725d;font-size:1rem}
+.achievement-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;color:#bcb5ae;font-size:.82rem;text-decoration:none;transition:color .2s ease}
+.achievement-link:hover{color:#ff725d}
+@media(max-width:560px){.achievement-list{grid-template-columns:1fr}.achievement-item{padding:.85rem}}
+@media(prefers-reduced-motion:reduce){.achievement-item{transition:none}}
+
 </style>
 </head>
 <body>
@@ -469,6 +485,7 @@ img,svg,video,iframe{max-width:100%}
     <a href="#about" aria-current="location"><span class="nav-label"><span>About</span><span aria-hidden="true">About</span></span></a>
     <a href="#skills"><span class="nav-label"><span>Skills</span><span aria-hidden="true">Skills</span></span></a>
     <a href="#projects"><span class="nav-label"><span>Projects</span><span aria-hidden="true">Projects</span></span></a>
+    <a href="#achievements"><span class="nav-label"><span>Achievements</span><span aria-hidden="true">Achievements</span></span></a>
     <a href="#certifications"><span class="nav-label"><span>Certs</span><span aria-hidden="true">Certs</span></span></a>
     <a href="#education"><span class="nav-label"><span>Education</span><span aria-hidden="true">Education</span></span></a>
     <a href="#contact"><span class="nav-label"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
@@ -581,6 +598,17 @@ img,svg,video,iframe{max-width:100%}
           <p class="project-hint">Explore SeatLK ↗</p>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section id="achievements" class="achievements-section">
+    <h2>GitHub<br>Achievements</h2>
+    <div class="achievement-content">
+      <div class="achievement-list">
+        <div class="achievement-item"><span class="achievement-mark" aria-hidden="true">✳</span><div><strong>YOLO</strong><span>Achievement unlocked</span></div><span class="achievement-check" aria-label="Unlocked">↗</span></div>
+        <div class="achievement-item"><span class="achievement-mark" aria-hidden="true">⚡</span><div><strong>Quickdraw</strong><span>Achievement unlocked</span></div><span class="achievement-check" aria-label="Unlocked">↗</span></div>
+      </div>
+      <a class="achievement-link" href="https://github.com/shankobewatta?tab=achievements" target="_blank" rel="noopener noreferrer">View GitHub achievements <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
